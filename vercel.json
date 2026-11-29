@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/legal.html", "destination": "https://www.officialaxia.com/axia-sign/legal.html", "permanent": true },
+    { "source": "/(.*)", "destination": "https://www.officialaxia.com/axia-sign/", "permanent": true }
+  ]
+}

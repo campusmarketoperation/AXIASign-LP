@@ -203,6 +203,15 @@ footer a{color:#c9d2e3}
   .stamp{width:68px;height:68px}
   .stamp b{font-size:18px}
 }
+
+/* 紹介動画 */
+.movie{background:var(--navy);color:#fff;padding:72px 0;margin-bottom:72px}
+.movie .wrap{display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:center}
+.movie .reel{width:280px;aspect-ratio:9/16;border:8px solid #0d1630;border-radius:26px;overflow:hidden;background:#0d1630;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.movie video{width:100%;height:100%;object-fit:cover;display:block;border-radius:18px}
+.movie h2{font-size:clamp(24px,3vw,34px);line-height:1.45;margin:0 0 12px}
+.movie p{color:#c8d1e0;margin:0 0 22px;max-width:30em}
+@media (max-width:760px){.movie .wrap{grid-template-columns:1fr;gap:28px}.movie .reel{width:min(280px,100%);margin:0 auto}}
 </style>
 </head>
 <body>
@@ -286,6 +295,17 @@ footer a{color:#c9d2e3}
     <div class="total"><span>1件あたり</span><b>約2分</b></div>
   </div>
 </section>
+
+<div class="movie">
+  <div class="wrap">
+    <div class="reel"><video class="ad" autoplay muted loop playsinline controls preload="metadata" poster="reel.jpg" aria-label="AXIA Sign の紹介動画（15秒）"><source src="reel.mp4" type="video/mp4"></video></div>
+    <div>
+      <h2>入力、サイン、送信。<br>15秒で流れを見る。</h2>
+      <p>現場で入力して、お客様に指でサインしてもらい、PDFが元請けへ届くまで。流れを15秒にまとめました。音は動画のボタンで出せます。</p>
+      <a class="btn btn-hivis" href="#contact" data-cta="video_demo">無料デモを申し込む</a>
+    </div>
+  </div>
+</div>
 
 <section style="padding-top:0">
   <div class="wrap">
@@ -372,5 +392,10 @@ footer a{color:#c9d2e3}
   </div>
 </footer>
 <style>.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}</style>
+<script>
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.querySelectorAll('video.ad').forEach(function(v){ v.removeAttribute('autoplay'); v.pause(); });
+}
+</script>
 </body>
 </html>
